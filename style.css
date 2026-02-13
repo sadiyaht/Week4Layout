@@ -1,104 +1,105 @@
-/* 
-CSS LAYOUT CHOICE: CSS Grid 
-I chose CSS Grid for this layout because it is the most efficient way to manage a 
-two-dimensional structure (rows and columns) that includes a header, nav, 
-main content area, sidebar, and footer. Grid allows for precise control over 
+/*
+CSS LAYOUT CHOICE: CSS Grid
+I chose CSS Grid for this layout because it is the most efficient way to manage a
+two-dimensional structure (rows and columns) that includes a header, nav,
+main content area, sidebar, and footer. Grid allows for precise control over
 the sidebar's width while letting the content area remain flexible.
 */
 
 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+box-sizing: border-box;
+margin: 0;
+padding: 0;
 }
 
+/* BODY GRID: organizes header, nav, container, footer */
 body {
-    font-family: Arial, sans-serif;
-    line-height: 1.6;
-    background-color: #f4f4f4;
-    display: grid;
-    grid-template-areas: 
-        "header"
-        "nav"
-        "main"
-        "footer";
-    min-height: 100vh;
+font-family: Arial, sans-serif;
+line-height: 1.6;
+background-color: #f4f4f4;
+display: grid;
+grid-template-areas:
+"header"
+"nav"
+"container"
+"footer";
+min-height: 100vh;
 }
 
 header {
-    grid-area: header;
-    background: #003580;
-    color: white;
-    padding: 20px;
-    text-align: center;
+grid-area: header;
+background: #003580;
+color: white;
+padding: 20px;
+text-align: center;
 }
 
 nav {
-    grid-area: nav;
-    background: #333;
-    padding: 10px;
+grid-area: nav;
+background: #333;
+padding: 10px;
 }
 
 nav ul {
-    list-style: none;
-    display: flex;
-    justify-content: center;
+list-style: none;
+display: flex;
+justify-content: center;
 }
 
 nav ul li a {
-    color: white;
-    text-decoration: none;
-    padding: 0 15px;
+color: white;
+text-decoration: none;
+padding: 0 15px;
 }
 
-/* Desktop layout using Grid for Sidebar/Content */
-@media (min-width: 768px) {
-    .container {
-        display: grid;
-        grid-template-columns: 3fr 1fr;
-        grid-template-areas: "content sidebar";
-        max-width: 1200px;
-        margin: 20px auto;
-        gap: 20px;
-    }
+/* CONTAINER GRID: main content + sidebar (two-column layout) */
+.container {
+grid-area: container;
+display: grid;
+grid-template-columns: 3fr 1fr; /* main content 3x wider than sidebar */
+grid-template-areas: "content sidebar";
+max-width: 1200px;
+margin: 20px auto;
+gap: 20px;
 }
 
 .content {
-    grid-area: content;
-    background: white;
-    padding: 20px;
-    border-radius: 8px;
+grid-area: content;
+background: white;
+padding: 20px;
+border-radius: 8px;
 }
 
 .sidebar {
-    grid-area: sidebar;
-    background: #e2e2e2;
-    padding: 20px;
-    border-radius: 8px;
-    height: fit-content;
+grid-area: sidebar;
+background: #e2e2e2;
+padding: 20px;
+border-radius: 8px;
+height: fit-content;
 }
 
 .event {
-    margin-bottom: 25px;
-    padding-bottom: 15px;
-    border-bottom: 1px solid #ddd;
+margin-bottom: 25px;
+padding-bottom: 15px;
+border-bottom: 1px solid #ddd;
 }
 
 .btn {
-    display: inline-block;
-    background: #003580;
-    color: white;
-    padding: 10px 15px;
-    text-decoration: none;
-    border-radius: 5px;
-    margin-top: 10px;
+display: inline-block;
+background: #003580;
+color: white;
+padding: 10px 15px;
+text-decoration: none;
+border-radius: 5px;
+margin-top: 10px;
 }
 
 footer {
-    grid-area: footer;
-    background: #333;
-    color: white;
-    text-align: center;
-    padding: 15px;
-    margin-top: auto;
+grid-area: footer;
+background: #333;
+color: white;
+text-align: center;
+padding: 15px;
+margin-top: auto;
 }
+
